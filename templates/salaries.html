@@ -1,0 +1,26 @@
+{% extends "base.html" %}
+{% block content %}
+<h1>Зарплаты</h1>
+<table>
+    <tr>
+        <th>Тип</th>
+        <th>Имя</th>
+        <th>Зарплата</th>
+        <th>Бонус</th>
+    </tr>
+    {% for s in salaries %}
+    <tr>
+        <td>{{ s.type }}</td>
+        <td>{{ s.name }}</td>
+        <td>{{ "%.2f"|format(s.salary) }} $</td>
+        <td>
+            {% if s.bonus != None %}
+                {{ "%.2f"|format(s.bonus) }} $
+            {% else %}
+                —
+            {% endif %}
+        </td>
+    </tr>
+    {% endfor %}
+</table>
+{% endblock %}

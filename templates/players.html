@@ -1,0 +1,36 @@
+{% extends "base.html" %}
+{% block content %}
+<h1>Игроки</h1>
+<a href="{{ url_for('add_player') }}">➕ Добавить игрока</a>
+
+<table>
+    <tr>
+        <th>Имя</th>
+        <th>Позиция</th>
+        <th>Тренер</th>
+        <th>Статус</th>
+        <th>Голы</th>
+        <th>Зарплата</th>
+        <th>Бонус</th>
+        <th>Действия</th>
+    </tr>
+    {% for p in players %}
+    <tr>
+        <td>{{ p.name }}</td>
+        <td>{{ p.position or '—' }}</td>
+        <td>
+            {% set coach = coaches | selectattr('id', 'equalto', p.coach_id) | list | first %}
+            {{ coach.name if coach else '—' }}
+        </td>
+        <td>{{ p.status }}</td>
+        <td>{{ p.total_goals }}</td>
+        <td>{{ "%.2f"|format(p.salary) }} $</td>
+        <td>{{ "%.2f"|format(p.goal_bonus) }} $</td>
+        <td>
+            <a href="{{ url_for('edit_player', id=p.id) }}">✏️</a>
+            <a href="{{ url_for('delete_player', id=p.id) }}" onclick="return confirm('Удалить?')">🗑️</a>
+        </td>
+    </tr>
+    {% endfor %}
+</table>
+{% endblock %}

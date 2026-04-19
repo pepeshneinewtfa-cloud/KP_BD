@@ -1,0 +1,30 @@
+{% extends "base.html" %}
+{% block content %}
+<h1>{% if edit %}Редактировать тренера{% else %}Добавить тренера{% endif %}</h1>
+<form method="POST">
+    {{ form.hidden_tag() }}
+    <p>
+        {{ form.name.label }}<br>
+        {{ form.name(size=40) }}
+        {% if form.name.errors %}
+            <ul class="error">{% for error in form.name.errors %}<li>{{ error }}</li>{% endfor %}</ul>
+        {% endif %}
+    </p>
+    <p>
+        {{ form.role.label }}<br>
+        {{ form.role(size=40) }}
+        {% if form.role.errors %}
+            <ul class="error">{% for error in form.role.errors %}<li>{{ error }}</li>{% endfor %}</ul>
+        {% endif %}
+    </p>
+    <p>
+        {{ form.salary.label }}<br>
+        {{ form.salary(size=15) }}
+        {% if form.salary.errors %}
+            <ul class="error">{% for error in form.salary.errors %}<li>{{ error }}</li>{% endfor %}</ul>
+        {% endif %}
+    </p>
+    <p>{{ form.submit() }}</p>
+    <a href="{{ url_for('coaches') }}">Отмена</a>
+</form>
+{% endblock %}

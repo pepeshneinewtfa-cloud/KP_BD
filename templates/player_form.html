@@ -1,0 +1,52 @@
+{% extends "base.html" %}
+{% block content %}
+<h1>{% if edit %}Редактировать игрока{% else %}Добавить игрока{% endif %}</h1>
+
+<form method="POST">
+    {{ form.hidden_tag() }}
+    <p>
+        {{ form.name.label }}<br>
+        {{ form.name(size=40) }}
+        {% if form.name.errors %}
+            <ul class="error">{% for error in form.name.errors %}<li>{{ error }}</li>{% endfor %}</ul>
+        {% endif %}
+    </p>
+    <p>
+        {{ form.position.label }}<br>
+        {{ form.position(size=40) }}
+        {% if form.position.errors %}
+            <ul class="error">{% for error in form.position.errors %}<li>{{ error }}</li>{% endfor %}</ul>
+        {% endif %}
+    </p>
+    <p>
+        {{ form.coach_id.label }}<br>
+        {{ form.coach_id() }}
+        {% if form.coach_id.errors %}
+            <ul class="error">{% for error in form.coach_id.errors %}<li>{{ error }}</li>{% endfor %}</ul>
+        {% endif %}
+    </p>
+    <p>
+        {{ form.salary.label }}<br>
+        {{ form.salary(size=15) }}
+        {% if form.salary.errors %}
+            <ul class="error">{% for error in form.salary.errors %}<li>{{ error }}</li>{% endfor %}</ul>
+        {% endif %}
+    </p>
+    <p>
+        {{ form.goal_bonus.label }}<br>
+        {{ form.goal_bonus(size=15) }}
+        {% if form.goal_bonus.errors %}
+            <ul class="error">{% for error in form.goal_bonus.errors %}<li>{{ error }}</li>{% endfor %}</ul>
+        {% endif %}
+    </p>
+    <p>
+        {{ form.status.label }}<br>
+        {{ form.status() }}
+        {% if form.status.errors %}
+            <ul class="error">{% for error in form.status.errors %}<li>{{ error }}</li>{% endfor %}</ul>
+        {% endif %}
+    </p>
+    <p>{{ form.submit() }}</p>
+    <a href="{{ url_for('players') }}">Отмена</a>
+</form>
+{% endblock %}

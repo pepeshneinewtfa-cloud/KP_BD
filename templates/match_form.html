@@ -1,0 +1,52 @@
+{% extends "base.html" %}
+{% block content %}
+<h1>{% if edit %}Редактировать матч{% else %}Добавить матч{% endif %}</h1>
+
+<form method="POST">
+    {{ form.hidden_tag() }}
+    <p>
+        {{ form.date.label }}<br>
+        {{ form.date() }}
+        {% if form.date.errors %}
+            <ul class="error">{% for error in form.date.errors %}<li>{{ error }}</li>{% endfor %}</ul>
+        {% endif %}
+    </p>
+    <p>
+        {{ form.opponent.label }}<br>
+        {{ form.opponent(size=40) }}
+        {% if form.opponent.errors %}
+            <ul class="error">{% for error in form.opponent.errors %}<li>{{ error }}</li>{% endfor %}</ul>
+        {% endif %}
+    </p>
+    <p>
+        {{ form.home_score.label }}<br>
+        {{ form.home_score(size=5) }}
+        {% if form.home_score.errors %}
+            <ul class="error">{% for error in form.home_score.errors %}<li>{{ error }}</li>{% endfor %}</ul>
+        {% endif %}
+    </p>
+    <p>
+        {{ form.away_score.label }}<br>
+        {{ form.away_score(size=5) }}
+        {% if form.away_score.errors %}
+            <ul class="error">{% for error in form.away_score.errors %}<li>{{ error }}</li>{% endfor %}</ul>
+        {% endif %}
+    </p>
+    <p>
+        {{ form.stadium_id.label }}<br>
+        {{ form.stadium_id() }}
+        {% if form.stadium_id.errors %}
+            <ul class="error">{% for error in form.stadium_id.errors %}<li>{{ error }}</li>{% endfor %}</ul>
+        {% endif %}
+    </p>
+    <p>
+        {{ form.attendance.label }}<br>
+        {{ form.attendance(size=10) }}
+        {% if form.attendance.errors %}
+            <ul class="error">{% for error in form.attendance.errors %}<li>{{ error }}</li>{% endfor %}</ul>
+        {% endif %}
+    </p>
+    <p>{{ form.submit() }}</p>
+    <a href="{{ url_for('matches') }}">Отмена</a>
+</form>
+{% endblock %}

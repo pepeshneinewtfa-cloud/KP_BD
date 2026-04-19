@@ -1,0 +1,35 @@
+{% extends "base.html" %}
+{% block content %}
+<h1>Панель управления</h1>
+
+<h2>Топ-5 бомбардиров</h2>
+<table>
+    <tr><th>Игрок</th><th>Голы</th></tr>
+    {% for row in top_scorers %}
+    <tr><td>{{ row.name }}</td><td>{{ row.total_goals }}</td></tr>
+    {% endfor %}
+</table>
+
+<h2>Последние матчи</h2>
+<table>
+    <tr><th>Дата</th><th>Соперник</th><th>Стадион</th><th>Болельщиков</th><th>Счёт</th><th>Результат</th></tr>
+    {% for r in match_results %}
+    <tr>
+        <td>{{ r.date }}</td>
+        <td>{{ r.opponent }}</td>
+        <td>{{ r.stadium or '—' }}</td>
+        <td>{{ r.attendance }}</td>
+        <td>{{ r.home_score }} - {{ r.away_score }}</td>
+        <td>{{ r.result }}</td>
+    </tr>
+    {% endfor %}
+</table>
+
+<h2>Тренеры и состав</h2>
+<table>
+    <tr><th>Тренер</th><th>Роль</th><th>Игроков</th></tr>
+    {% for c in coach_info %}
+    <tr><td>{{ c.coach_name }}</td><td>{{ c.role }}</td><td>{{ c.player_count }}</td></tr>
+    {% endfor %}
+</table>
+{% endblock %}

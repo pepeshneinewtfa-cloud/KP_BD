@@ -1,0 +1,33 @@
+{% extends "base.html" %}
+{% block content %}
+<h1>Матчи</h1>
+<a href="{{ url_for('add_match') }}">➕ Добавить матч</a>
+
+<table>
+    <tr>
+        <th>Дата</th>
+        <th>Соперник</th>
+        <th>Счёт</th>
+        <th>Стадион</th>
+        <th>Болельщиков</th>
+        <th>Действия</th>
+    </tr>
+    {% for m in matches %}
+    <tr>
+        <td>{{ m.date }}</td>
+        <td>{{ m.opponent }}</td>
+        <td>{{ m.home_score }} - {{ m.away_score }}</td>
+        <td>
+            {% set stadium = stadiums | selectattr('id', 'equalto', m.stadium_id) | list | first %}
+            {{ stadium.name if stadium else '—' }}
+        </td>
+        <td>{{ m.attendance }}</td>
+        <td>
+            <a href="{{ url_for('stats', match_id=m.id) }}">📊 Статистика</a>
+            <a href="{{ url_for('edit_match', id=m.id) }}">✏️</a>
+            <a href="{{ url_for('delete_match', id=m.id) }}" onclick="return confirm('Удалить матч и всю статистику?')">🗑️</a>
+        </td>
+    </tr>
+    {% endfor %}
+</table>
+{% endblock %}
